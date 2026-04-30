@@ -79,10 +79,12 @@ Optional connections to billing and time-tracking tools.
   <Card kind="tile" title="Troubleshooting & FAQ" href="/docs/troubleshooting-faq" icon="fa-duotone fa-circle-question">Common issues and fixes</Card>
 
   <Card kind="tile" title="Changelog" href="https://github.com/topoutgroup/agency-hub/blob/main/CHANGELOG.md" icon="fa-duotone fa-clock-rotate-left">Release history on GitHub</Card>
+
+<Card kind="tile" title="Feedback" href="https://topout-agency-hub.frill.co/" icon="fa-comment">Give feedback and suggestions</Card>
 </Cards>
 
 <br />
 
-<Callout icon="📘" theme="info">
-  **New here?** Start with **Install Agency Hub**, then **Install Client View**, then **Connect Hub to Client**. Three steps gets you a working agency ↔ client portal.
-</Callout>
+> 📘 **New here?** Start with **Install Agency Hub**, then **Install Client View**, then **Connect Hub to Client**. Three steps gets you a working agency ↔ client portal.
+
+<br />

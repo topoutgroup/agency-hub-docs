@@ -19,6 +19,15 @@ excerpt: Cross-client reports and broadcast announcements.
 
 Reports support a **month / year filter** so you can pull a specific period without rebuilding the data set. The default is the current month.
 
+### Nonprofit donations summary
+
+If any clients are flagged as nonprofits with an active discount, a **Nonprofit Donations** card appears at the top of the Reports page. It rolls up across all qualifying clients:
+
+- **Donating** — total monthly-equivalent and annualized donation, plus the count of nonprofit clients
+- **Nonprofits paying** — total monthly-equivalent and annualized amount the nonprofits are still paying
+
+Totals are computed live from each client's plan price, discount, and billing cycle — see [Nonprofit clients](/docs/managing-clients#nonprofit-clients) for how the per-client numbers are derived.
+
 ### Per-client report
 
 Every client also has a single-client report at `/wp-json/agency-hub/v1/reports/{client_id}`. This is the same data the Reports page renders, scoped to one client. Useful for embedding into your own internal dashboards.

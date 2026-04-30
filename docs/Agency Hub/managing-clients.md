@@ -18,7 +18,7 @@ The **Clients** screen is the home base of Agency Hub. Every client site you hav
 | **Last Sync** | Timestamp of the most recent successful push |
 | **Status** | `active`, `paused`, or `archived` |
 
-Use the search box and status filter at the top of the list to narrow down.
+Use the search box and status filter at the top of the list to narrow down. A **nonprofit filter** dropdown (All clients / Paying only / Nonprofit only) sits alongside the status filter. Clients flagged as nonprofits show a **Nonprofit** badge next to their name in the list and on the detail view header.
 
 ## Client detail view
 
@@ -34,6 +34,25 @@ The detail view groups everything about one client onto a single screen:
 - **Sync** — manual **Sync Now** button + auto-sync toggle
 - **Integrations** — per-client Nifty project + list mapping (when the `nifty-mapping` flag is on)
 - **Client plugin settings** — push-down toggles like `replace_dashboard_link` and `hide_from_plugin_list`
+
+## Nonprofit clients
+
+Mark a client as a nonprofit to track discounted billing and the implied donation. The flag is set from **Add Client** or the client detail view (**Nonprofit organization** checkbox).
+
+When **Nonprofit organization** is checked, an **Apply discount** sub-section appears with two options:
+
+- **Percent** — discount as a percentage of the plan price (capped at 100%)
+- **Fixed amount** — flat dollar amount off per billing cycle (capped at the plan price)
+
+If the client has a priced plan and a discount is applied, the detail view shows three lines under the plan summary:
+
+- **Plan price** — the plan's full price per cycle
+- **Nonprofit pays** — the discounted amount per cycle and annualized
+- **Donating** — the implied donation per cycle and annualized
+
+Annualization uses the plan's billing cycle (`monthly` × 12, `quarterly` × 4, `biannual` × 2, `annual` × 1). Donation values are recalculated on every page load from the live plan price — there is no stored donation total.
+
+Clients without `is_nonprofit`, without a discount, or without a priced plan show no donation lines.
 
 ## Client status
 

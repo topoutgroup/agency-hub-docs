@@ -1,6 +1,7 @@
 ---
 title: Welcome to Agency Hub
 hidden: false
+icon: 📘
 ---
 Two companion WordPress plugins. Hub runs on your agency site, source of truth for clients, plans, hours, and tickets. Client View runs on each client site and shows the care plan, hours used, and a ticket form. Hub pushes data; Client View receives.
 

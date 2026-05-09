@@ -1,90 +1,141 @@
 ---
 title: REST API Reference
-excerpt: All REST endpoints exposed by both plugins.
+excerpt: All REST endpoints — Agency Hub SaaS and the Client View plugins.
 ---
 # REST API Reference
 
-Both plugins expose REST routes under WordPress's standard `/wp-json/...` URL space. Every cross-plugin route requires the `X-Agency-API-Key` header. The hub's audit-log + Stripe / HubSpot webhooks use other auth schemes (super-admin or webhook signatures).
+Three sides expose REST endpoints:
+
+| Side | Base URL | Notes |
+|---|---|---|
+| **Agency Hub (SaaS)** | `https://<your-team>.agencyhub.app/api/agency-hub/v1` | Receives data from client sites |
+| **Agency Client View (WordPress)** | `https://<client>/wp-json/agency-client-view/v1` | Receives sync from Agency Hub |
+| **Drupal Client View (Drupal)** | `https://<client>/jsonapi/drupal-client-view/v1` | Same protocol, Drupal-side |
+
+Every cross-side route requires the `X-Agency-API-Key` header. Stripe / HubSpot webhooks into Agency Hub use webhook-signature auth instead.
 
 ## Authentication
 
 ```
-X-Agency-API-Key: ahk_<raw key>
+X-Agency-API-Key: <raw key>
 ```
 
-On the hub: the header is hashed with SHA-256 and compared against `api_key_hash` on the matching `ah_clients` row. On the client side: the header is compared against the API key stored in the connection settings.
+On Agency Hub: the header is hashed with SHA-256 and compared against `clients.api_key_hash` for the matching team and client. On the client side: the header is compared against the API key stored in the local connection settings.
 
 A missing or incorrect key returns `401 Unauthorized`.
 
 ## Agency Hub endpoints
 
-Namespace: `agency-hub/v1`
+Base: `/api/agency-hub/v1`
 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
-| `POST` | `/ticket` | API key | Client opens a new support ticket |
-| `POST` | `/ticket/{id}/reply` | API key | Client replies to an existing ticket |
-| `GET` | `/status` | API key | Health check; used by client-side connect flow |
-| `GET` | `/reports/{client_id}` | API key | Per-client report data |
-| `POST` | `/security-audit` | API key | Client side posts an audit event for the hub to log |
-| `GET` / `POST` | `/nifty-callback` | OAuth state | Nifty OAuth redirect target |
+| `GET` | `/status` | API key | Health check; used by the client-side connect flow |
+| `GET` | `/tickets` | API key | List tickets for the calling client |
+| `POST` | `/ticket` | API key | Open a new support ticket |
+| `POST` | `/ticket/{ticket}/reply` | API key | Reply to an existing ticket |
+| `POST` | `/ticket/{ticket}/attachment` | API key | Attach a file to a ticket |
+| `POST` | `/security-audit` | API key | Client side posts an audit event for Agency Hub to log |
+| `POST` | `/contacts/sync` | API key | Client side reports its user accounts so they appear under the client's **Contacts** tab |
 
-### `POST /agency-hub/v1/ticket`
+### `GET /status`
+
+Response `200`:
+
+```json
+{ "ok": true, "client": "Acme Co.", "client_id": "01HX..." }
+```
+
+### `POST /ticket`
 
 Body:
 
 ```json
 {
-  "subject": "My homepage is down",
+  "subject": "Homepage is down",
   "body": "Looks like a 500 error",
   "submitter_name": "Jane Doe",
   "submitter_email": "jane@client.com",
-  "attachments": [...]
+  "attachments": []
 }
 ```
 
 Response `201`:
 
 ```json
-{ "ticket_id": 1042, "status": "open" }
+{ "ticket_id": "01HX...", "status": "open" }
 ```
 
-### `POST /agency-hub/v1/ticket/{id}/reply`
+### `POST /ticket/{ticket}/reply`
 
 Body:
 
 ```json
 {
-  "body": "Thanks, can you also share a screenshot?",
-  "attachments": [...]
+  "body": "Thanks, can you share a screenshot?",
+  "attachments": []
 }
 ```
 
-### `GET /agency-hub/v1/status`
+### `POST /security-audit`
+
+Body:
+
+```json
+{
+  "event": "core_update_failed",
+  "summary": "WP core 6.7 update aborted",
+  "data": { "wp_version": "6.6", "target_version": "6.7" }
+}
+```
+
+### `POST /contacts/sync`
+
+Reports user accounts on the client site back to Agency Hub. New emails become `client_contacts` rows; existing rows are updated only where fields are blank — never clobbered.
+
+Body:
+
+```json
+{
+  "source": "wp_plugin",
+  "contacts": [
+    {
+      "email": "owner@acme.com",
+      "name": "Sam Owner",
+      "role": "Administrator",
+      "external_id": "42"
+    },
+    {
+      "email": "editor@acme.com",
+      "name": "Pat Editor",
+      "role": "Editor",
+      "external_id": "55"
+    }
+  ]
+}
+```
+
+`source` must be `wp_plugin` or `drupal_plugin`. Each contact's `last_seen_at` is bumped on every sync.
 
 Response `200`:
 
 ```json
-{ "hub": "ok", "client_id": 42, "agency_name": "TopOut Group" }
+{ "ok": true, "created": 1, "updated": 1, "skipped": 0 }
 ```
 
-### `GET /agency-hub/v1/reports/{client_id}`
+## Agency Client View endpoints (WordPress)
 
-Returns the same payload the **Reports** page renders, scoped to one client.
-
-## Agency Client View endpoints
-
-Namespace: `agency-client-view/v1`
+Base: `/wp-json/agency-client-view/v1`
 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
-| `POST` | `/sync` | API key | Hub pushes a payload to the client |
+| `POST` | `/sync` | API key | Agency Hub pushes a payload |
 | `GET` | `/status` | API key | Health check |
 | `POST` | `/reset` | super-admin | Clears connection settings |
-| `GET` | `/users` | API key | Lists users on the client site |
-| `GET` | `/users/access` | API key | Lists users with a given role |
-| `POST` | `/sso` | API key | Mints a one-time login token |
-| `POST` | `/provision/admin` | API key | Provisions a new admin user |
+| `GET` | `/users` | API key | List users on the client site |
+| `GET` | `/users/access` | API key | List users with a given role |
+| `POST` | `/sso` | API key | Mint a one-time login token |
+| `POST` | `/provision/admin` | API key | Provision (or deprovision) an admin user |
 
 ### `POST /agency-client-view/v1/sync`
 
@@ -93,7 +144,7 @@ Body is the canonical sync payload. See [Sync](/docs/sync) for the full structur
 Response `200`:
 
 ```json
-{ "received": true, "synced_at": "2026-04-29T10:00:00+00:00" }
+{ "received": true, "synced_at": "2026-05-08T10:00:00+00:00" }
 ```
 
 ### `GET /agency-client-view/v1/status`
@@ -101,7 +152,7 @@ Response `200`:
 Response `200`:
 
 ```json
-{ "connected": true, "plugin_version": "2.0.0", "last_sync": "2026-04-29T03:00:00+00:00" }
+{ "connected": true, "plugin_version": "2.x", "last_sync": "2026-05-08T03:00:00+00:00" }
 ```
 
 ### `POST /agency-client-view/v1/sso`
@@ -115,7 +166,7 @@ Body:
 Response `200`:
 
 ```json
-{ "login_url": "https://client.com/wp-login.php?ah_sso=..." }
+{ "login_url": "https://client.com/wp-login.php?acv_sso=..." }
 ```
 
 The URL is single-use and expires after 5 minutes.
@@ -125,15 +176,37 @@ The URL is single-use and expires after 5 minutes.
 Body:
 
 ```json
-{ "email": "emergency@youragency.com", "display_name": "Agency Support" }
+{
+  "email": "emergency@youragency.com",
+  "display_name": "Agency Support",
+  "deprovision": 0
+}
 ```
 
-Provisioning is off by default. The hub has to opt in per client.
+`deprovision: 1` removes the previously provisioned admin user.
+
+## Drupal Client View endpoints
+
+Base: `/jsonapi/drupal-client-view/v1`
+
+The Drupal module is a thin port of the WordPress plugin — same paths, same payloads, same auth header. Where the WordPress plugin says `/sync`, the Drupal module says `/sync`. The setup screen lives at `/admin/care-plan` instead of `wp-admin`.
 
 ## Error format
 
-All endpoints return WordPress's standard `WP_REST_Response` error envelope:
+### Agency Hub (Laravel)
+
+```json
+{ "message": "Invalid API key.", "errors": {} }
+```
+
+with HTTP status `401`, `404`, or `422` depending on cause.
+
+### Client View (WordPress)
 
 ```json
 { "code": "rest_invalid_key", "message": "Invalid API key.", "data": { "status": 401 } }
 ```
+
+### Client View (Drupal)
+
+Standard JSON:API error envelope with HTTP status code.

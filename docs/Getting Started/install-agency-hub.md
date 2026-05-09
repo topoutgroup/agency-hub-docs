@@ -1,64 +1,58 @@
 ---
-title: Install Agency Hub
-excerpt: Install and activate the hub plugin on your agency's WordPress site.
+title: Sign in to Agency Hub
+excerpt: First sign-in, team setup, and inviting agency staff.
 ---
-# Install Agency Hub
+# Sign in to Agency Hub
 
-Agency Hub is the dashboard side of the plugin pair. Install it on the WordPress site you control — typically your agency's main site or a dedicated portal site. You only install it once.
+Agency Hub is a **hosted product**. There is nothing to install on your agency's own server. You sign in to your team's URL with email + password (or your SSO provider, if configured) and start using the dashboard.
 
 ## Requirements
 
-| Component | Minimum |
+| What you need | Why |
 |---|---|
-| WordPress | 6.0 |
-| PHP | 7.4 (8.1+ recommended) |
-| Tested up to WP | 6.9.4 |
-| MySQL / MariaDB | Whatever WordPress requires |
-| Outbound HTTPS | Required — the hub pushes data to client sites and pulls from billing/time-tracking APIs |
-| Cron | Standard WP-Cron is fine; a real system cron is recommended for predictable sync timing |
+| A team account | Provisioned when you sign up; one team per agency |
+| A modern browser | Chrome, Firefox, Safari, or Edge — current major version |
+| An email address per staff member | Each user signs in with their own email |
+| Outbound HTTPS from each client site | The hub pushes data to client sites and receives tickets back |
 
-## Install from a ZIP
+## First sign-in
 
-1. Download the latest `agency-hub.zip` release.
-2. In WP Admin, go to **Plugins → Add New → Upload Plugin**.
-3. Choose the ZIP and click **Install Now**.
-4. Click **Activate Plugin**.
+1. Open your team's Agency Hub URL (sent in the welcome email).
+2. Sign in with the credentials you set during signup.
+3. You land on the **Clients** dashboard. It is empty until you add your first client.
 
-A new top-level menu, **Agency Hub**, appears in the sidebar.
+If your team uses SSO, the welcome email links to a tenant-specific login page. See **Account → Team SSO** to configure SAML for your team.
 
-## Install via WP-CLI
+## Confirm your team profile
 
-```bash
-wp plugin install /path/to/agency-hub.zip --activate
-```
+Open the team menu (top right) and step through the settings panels:
 
-## What activation does
+| Panel | What to set |
+|---|---|
+| **General** | Team name, time zone, primary contact email — used as default sender for renewal reminders and reports. |
+| **Branding** | Upload your agency logo. Used in client-facing emails and on the care plan page rendered by the Client View plugin. |
+| **Notifications** | Default toggles for renewal reminders, monthly reports, security alerts, and announcements. Per-client and per-contact overrides come later. |
+| **Integrations** | Connect Stripe, HubSpot, Nifty, SuiteDash, WP Umbrella, time-tracking, etc. Each integration has its own page under [Integrations](/docs/integrations-overview). |
+| **Client Plugin Settings** | Global defaults pushed to every client site — for example, whether clients can deactivate the plugin themselves. |
+| **Subscribe** | Your Agency Hub plan and billing details. |
 
-On first activate the plugin runs `AH_Activator::create_tables()`, which creates the following custom tables (prefixed with your `$wpdb->prefix`):
+## Invite your team
 
-- `ah_clients`
-- `ah_plans`, `ah_plan_services`, `ah_plan_addons`
-- `ah_time_logs`
-- `ah_tickets`, `ah_ticket_replies`, `ah_ticket_attachments`
-- `ah_quick_links`
+1. Open the team menu → **Team Settings → Members**.
+2. Click **Invite Member**.
+3. Enter the staff member's email and pick a role.
+4. They receive an email with a link to set their password and sign in.
 
-It also seeds the default settings used by the **Settings** page.
+Roles:
 
-## First-run checklist
+- **Owner** — full access, billing, can delete the team
+- **Admin** — full access except billing
+- **Member** — manage clients, plans, hours, tickets; cannot edit team settings
 
-After activation:
+## What's next
 
-1. Open **Agency Hub → Settings → General** and confirm your agency name, time zone, and contact email.
-2. Open **Agency Hub → Settings → Sync** and pick a default sync schedule.
-3. Open **Agency Hub → Settings → Branding** if you want to customise the look of the client-side care plan page.
-4. (Optional) Open **Settings → Billing Integrations** or **Time Tracking** to connect external services.
-5. (Optional) Open **Agency Hub → Extensions** to enable bundled extensions — for example the **Security Audit** extension that powers the audit log.
+- [Install Client View](/docs/install-client-view) on each client site.
+- [Connect Hub to Client](/docs/connecting-agency-to-client) — generate an API key and pair the two.
+- [Add your first client](/docs/managing-clients) and attach a care plan.
 
-You are now ready to [install the Agency Client View plugin](/docs/install-client-view) on a client site.
-
-## Updating
-
-The hub auto-updates from your configured release channel. Open **Agency Hub → Settings → Security** and set:
-
-- **Update channel** — stable (default), beta, or off
-- **Live updates** — turn on to receive non-breaking releases automatically
+> 📘 **No agency-side server work.** You do not run Agency Hub on your own infrastructure. The only software your agency installs is on each client's site, via the [Client View plugin](/docs/install-client-view).

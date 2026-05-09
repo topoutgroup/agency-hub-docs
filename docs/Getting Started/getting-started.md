@@ -3,14 +3,16 @@ title: Welcome to Agency Hub
 hidden: false
 icon: 📘
 ---
-Two companion WordPress plugins. Hub runs on your agency site, source of truth for clients, plans, hours, and tickets. Client View runs on each client site and shows the care plan, hours used, and a ticket form. Hub pushes data; Client View receives.
+Agency Hub is a hosted dashboard your agency uses to manage clients, plans, hours, tickets, and renewals. You sign in at your team's URL — there is nothing to install on your agency's own site.
+
+Each client site you support runs a small companion plugin — **Agency Client View** for WordPress, or **Drupal Client View** for Drupal. The plugin renders the care plan inside the client's own admin and posts tickets back to Agency Hub. The hub pushes; the plugin receives.
 
 <Cards>
-  <Card title="Install Agency Hub" href="/docs/install-agency-hub" icon="fa-duotone fa-server">Set up the hub plugin on your agency WordPress site</Card>
+  <Card title="Sign in to Agency Hub" href="/docs/install-agency-hub" icon="fa-duotone fa-arrow-right-to-bracket">First sign-in, team setup, inviting staff</Card>
 
-  <Card title="Install Client View" href="/docs/install-client-view" icon="fa-duotone fa-browser">Drop the companion plugin onto each client site</Card>
+  <Card title="Install Client View" href="/docs/install-client-view" icon="fa-duotone fa-browser">Drop the companion plugin onto each client site (WordPress or Drupal)</Card>
 
-  <Card title="Connect Hub to Client" href="/docs/connecting-agency-to-client" icon="fa-duotone fa-plug">Generate an API key and link the two sites</Card>
+  <Card title="Connect Hub to Client" href="/docs/connecting-agency-to-client" icon="fa-duotone fa-plug">Generate an API key and link a client site to Agency Hub</Card>
 </Cards>
 
 <br />
@@ -20,7 +22,9 @@ Two companion WordPress plugins. Hub runs on your agency site, source of truth f
 What agency staff use day-to-day.
 
 <Cards>
-  <Card kind="tile" title="Managing Clients" href="/docs/managing-clients" icon="fa-duotone fa-users">Add, edit, and organize clients</Card>
+  <Card kind="tile" title="Managing Clients" href="/docs/managing-clients" icon="fa-duotone fa-users">Add clients, manage multiple contacts, claim email domains</Card>
+
+  <Card kind="tile" title="Contacts & Notifications" href="/docs/contacts-and-notifications" icon="fa-duotone fa-envelope-open-text">Multi-contact email subscriptions and domain claiming</Card>
 
   <Card kind="tile" title="Care Plans" href="/docs/care-plans" icon="fa-duotone fa-clipboard-list">Define services, add-ons, and billing cycles</Card>
 
@@ -41,7 +45,7 @@ What agency staff use day-to-day.
 
 ## Client View
 
-What clients see on their own WordPress admin.
+What clients see inside their own site's admin.
 
 <Cards>
   <Card kind="tile" title="Care Plan Page" href="/docs/care-plan-page" icon="fa-duotone fa-file-lines">Plan summary, hours, task log, and ticket form</Card>
@@ -78,13 +82,11 @@ Optional connections to billing and time-tracking tools.
 
   <Card kind="tile" title="Troubleshooting & FAQ" href="/docs/troubleshooting-faq" icon="fa-duotone fa-circle-question">Common issues and fixes</Card>
 
-  <Card kind="tile" title="Changelog" href="https://github.com/topoutgroup/agency-hub/blob/main/CHANGELOG.md" target="_blank" icon="fa-duotone fa-clock-rotate-left">Release history on GitHub</Card>
-
-<Card kind="tile" title="Feedback" href="https://topout-agency-hub.frill.co/" target="_blank" icon="fa-comment">Give feedback and suggestions</Card>
+  <Card kind="tile" title="Feedback" href="https://topout-agency-hub.frill.co/" target="_blank" icon="fa-comment">Give feedback and suggestions</Card>
 </Cards>
 
 <br />
 
-> 📘 **New here?** Start with **Install Agency Hub**, then **Install Client View**, then **Connect Hub to Client**. Three steps gets you a working agency ↔ client portal.
+> 📘 **New here?** Sign in to Agency Hub, install **Client View** on each client site, then connect each one with an API key. Three steps gets you a working agency ↔ client portal.
 
 <br />

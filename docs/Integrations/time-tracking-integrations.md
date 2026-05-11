@@ -4,7 +4,7 @@ excerpt: Pull time entries from Harvest, Toggl, or Clockify into client hours po
 ---
 # Time Tracking Integrations
 
-If your team tracks time outside Agency Hub, connect one or more of Harvest / Toggl / Clockify so entries are pulled into `ah_time_logs` automatically. Once imported, they count toward each client's hours pool the same way manual entries do.
+If your team tracks time outside Agency Beta, connect one or more of Harvest / Toggl / Clockify so entries are pulled into `ah_time_logs` automatically. Once imported, they count toward each client's hours pool the same way manual entries do.
 
 All three integrations dedupe on `external_source` + `external_id`, so re-running an import never creates duplicates.
 
@@ -14,7 +14,7 @@ Harvest is the most full-featured option — OAuth, native client + project obje
 
 ### Connecting
 
-1. Open **Agency Hub → Settings → Time Tracking → Harvest**.
+1. Open **Agency Beta → Settings → Time Tracking → Harvest**.
 2. Click **Connect Harvest**.
 3. On Harvest's OAuth screen, choose the account if you have multiple and approve.
 4. After approval, Harvest redirects back to the hub with the auth code; the hub exchanges it for tokens.
@@ -40,7 +40,7 @@ Toggl Track works at the **workspace** level. The hub imports time entries by wo
 ### Connecting
 
 1. In Toggl, copy your **API token** from **My Profile → API Token**.
-2. Open **Agency Hub → Settings → Time Tracking → Toggl**.
+2. Open **Agency Beta → Settings → Time Tracking → Toggl**.
 3. Paste the API token and click **Connect**.
 4. Choose the workspace from the dropdown that loads.
 
@@ -61,7 +61,7 @@ Clockify is the closest analogue to Toggl in terms of API shape. Workspace-scope
 ### Connecting
 
 1. In Clockify, copy your **API key** from **Profile → API**.
-2. Open **Agency Hub → Settings → Time Tracking → Clockify**.
+2. Open **Agency Beta → Settings → Time Tracking → Clockify**.
 3. Paste the key and click **Connect**.
 4. Choose the workspace.
 
@@ -77,4 +77,4 @@ On the client detail view, map the client to a **Clockify project**. The importe
 
 ## Choosing one
 
-If your team already uses one of these, connect that one. If you're starting fresh and want the deepest integration with Agency Hub, **Harvest** is the most fully-modeled — it has a native concept of clients that mirrors the hub's structure.
+If your team already uses one of these, connect that one. If you're starting fresh and want the deepest integration with Agency Beta, **Harvest** is the most fully-modeled — it has a native concept of clients that mirrors the hub's structure.

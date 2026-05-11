@@ -8,7 +8,7 @@ Sync is the process of building a JSON payload of plan + hours + task log + quic
 
 ## Settings
 
-Open **Agency Hub → Settings → Sync** to set the global defaults:
+Open **Agency Beta → Settings → Sync** to set the global defaults:
 
 | Setting | Default | Notes |
 |---|---|---|

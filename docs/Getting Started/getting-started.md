@@ -1,23 +1,32 @@
 ---
-title: Welcome to Agency Hub
+title: Welcome to Agency Beta
 hidden: false
 icon: 📘
 ---
-Agency Hub is a hosted dashboard your agency uses to manage clients, plans, hours, tickets, and renewals. You sign in at your team's URL — there is nothing to install on your agency's own site.
 
-Each client site you support runs a small companion plugin — **Agency Client View** for WordPress, or **Drupal Client View** for Drupal. The plugin renders the care plan inside the client's own admin and posts tickets back to Agency Hub. The hub pushes; the plugin receives.
+<Callout icon="🪨" theme="info">
+  **We're now Agency Beta.** Agency Hub is now **Agency Beta** ([agency-beta.com](https://agency-beta.com)). Same team, same product, friendlier name — and we're in **private beta** while we onboard new agencies one at a time. If you don't have an account yet, see [Request beta access](/docs/beta-access).
+
+  *Why "beta"?* In climbing, **beta** is the info you need to send a route — every hold, every move. Agency Beta is the beta for running an agency.
+</Callout>
+
+Agency Beta is a hosted dashboard your agency uses to manage clients, plans, hours, tickets, and renewals. You sign in at your team's URL — there is nothing to install on your agency's own site.
+
+Each client site you support runs a small companion plugin — **Agency Client View** for WordPress, or **Drupal Client View** for Drupal. The plugin renders the care plan inside the client's own admin and posts tickets back to Agency Beta. The hub pushes; the plugin receives.
 
 <Cards>
-  <Card title="Sign in to Agency Hub" href="/docs/install-agency-hub" icon="fa-duotone fa-arrow-right-to-bracket">First sign-in, team setup, inviting staff</Card>
+  <Card title="Request beta access" href="/docs/beta-access" icon="fa-duotone fa-envelope-open-text">Join the waitlist and what to expect</Card>
+
+  <Card title="Sign in to Agency Beta" href="/docs/install-agency-hub" icon="fa-duotone fa-arrow-right-to-bracket">First sign-in, team setup, inviting staff</Card>
 
   <Card title="Install Client View" href="/docs/install-client-view" icon="fa-duotone fa-browser">Drop the companion plugin onto each client site (WordPress or Drupal)</Card>
 
-  <Card title="Connect Hub to Client" href="/docs/connecting-agency-to-client" icon="fa-duotone fa-plug">Generate an API key and link a client site to Agency Hub</Card>
+  <Card title="Connect Hub to Client" href="/docs/connecting-agency-to-client" icon="fa-duotone fa-plug">Generate an API key and link a client site</Card>
 </Cards>
 
 <br />
 
-## Agency Hub
+## Agency Beta
 
 What agency staff use day-to-day.
 
@@ -87,6 +96,6 @@ Optional connections to billing and time-tracking tools.
 
 <br />
 
-> 📘 **New here?** Sign in to Agency Hub, install **Client View** on each client site, then connect each one with an API key. Three steps gets you a working agency ↔ client portal.
+> 📘 **New here?** Request beta access, install **Client View** on each client site, then connect each one with an API key. Three steps gets you a working agency ↔ client portal.
 
 <br />

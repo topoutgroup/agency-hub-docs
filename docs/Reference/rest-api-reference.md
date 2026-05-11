@@ -1,6 +1,6 @@
 ---
 title: REST API Reference
-excerpt: All REST endpoints — Agency Hub SaaS and the Client View plugins.
+excerpt: All REST endpoints — Agency Beta SaaS and the Client View plugins.
 ---
 # REST API Reference
 
@@ -8,11 +8,11 @@ Three sides expose REST endpoints:
 
 | Side | Base URL | Notes |
 |---|---|---|
-| **Agency Hub (SaaS)** | `https://<your-team>.agencyhub.app/api/agency-hub/v1` | Receives data from client sites |
-| **Agency Client View (WordPress)** | `https://<client>/wp-json/agency-client-view/v1` | Receives sync from Agency Hub |
+| **Agency Beta (SaaS)** | `https://<your-team>.agencyhub.app/api/agency-hub/v1` | Receives data from client sites |
+| **Agency Client View (WordPress)** | `https://<client>/wp-json/agency-client-view/v1` | Receives sync from Agency Beta |
 | **Drupal Client View (Drupal)** | `https://<client>/jsonapi/drupal-client-view/v1` | Same protocol, Drupal-side |
 
-Every cross-side route requires the `X-Agency-API-Key` header. Stripe / HubSpot webhooks into Agency Hub use webhook-signature auth instead.
+Every cross-side route requires the `X-Agency-API-Key` header. Stripe / HubSpot webhooks into Agency Beta use webhook-signature auth instead.
 
 ## Authentication
 
@@ -20,11 +20,11 @@ Every cross-side route requires the `X-Agency-API-Key` header. Stripe / HubSpot 
 X-Agency-API-Key: <raw key>
 ```
 
-On Agency Hub: the header is hashed with SHA-256 and compared against `clients.api_key_hash` for the matching team and client. On the client side: the header is compared against the API key stored in the local connection settings.
+On Agency Beta: the header is hashed with SHA-256 and compared against `clients.api_key_hash` for the matching team and client. On the client side: the header is compared against the API key stored in the local connection settings.
 
 A missing or incorrect key returns `401 Unauthorized`.
 
-## Agency Hub endpoints
+## Agency Beta endpoints
 
 Base: `/api/agency-hub/v1`
 
@@ -35,7 +35,7 @@ Base: `/api/agency-hub/v1`
 | `POST` | `/ticket` | API key | Open a new support ticket |
 | `POST` | `/ticket/{ticket}/reply` | API key | Reply to an existing ticket |
 | `POST` | `/ticket/{ticket}/attachment` | API key | Attach a file to a ticket |
-| `POST` | `/security-audit` | API key | Client side posts an audit event for Agency Hub to log |
+| `POST` | `/security-audit` | API key | Client side posts an audit event for Agency Beta to log |
 | `POST` | `/contacts/sync` | API key | Client side reports its user accounts so they appear under the client's **Contacts** tab |
 
 ### `GET /status`
@@ -91,7 +91,7 @@ Body:
 
 ### `POST /contacts/sync`
 
-Reports user accounts on the client site back to Agency Hub. New emails become `client_contacts` rows; existing rows are updated only where fields are blank — never clobbered.
+Reports user accounts on the client site back to Agency Beta. New emails become `client_contacts` rows; existing rows are updated only where fields are blank — never clobbered.
 
 Body:
 
@@ -129,7 +129,7 @@ Base: `/wp-json/agency-client-view/v1`
 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
-| `POST` | `/sync` | API key | Agency Hub pushes a payload |
+| `POST` | `/sync` | API key | Agency Beta pushes a payload |
 | `GET` | `/status` | API key | Health check |
 | `POST` | `/reset` | super-admin | Clears connection settings |
 | `GET` | `/users` | API key | List users on the client site |
@@ -193,7 +193,7 @@ The Drupal module is a thin port of the WordPress plugin — same paths, same pa
 
 ## Error format
 
-### Agency Hub (Laravel)
+### Agency Beta (Laravel)
 
 ```json
 { "message": "Invalid API key.", "errors": {} }

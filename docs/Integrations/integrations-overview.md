@@ -6,7 +6,7 @@ excerpt: >-
 ---
 # Integrations Overview
 
-Agency Hub works without any integrations — you can manually create plans, log time, and reply to tickets. Integrations are **additive**: they import data from external systems so you don't have to enter it twice.
+Agency Beta works without any integrations — you can manually create plans, log time, and reply to tickets. Integrations are **additive**: they import data from external systems so you don't have to enter it twice.
 
 Every integration class implements one or both of:
 
@@ -48,7 +48,7 @@ Each integration has its own connect button or API key field. The status pill on
 
 ## Per-client mapping
 
-Most billing integrations include a mapping panel on the client detail view: "this Agency Hub client = this Stripe customer / HubSpot company / Nifty project". Once mapped, imports automatically associate records with the right client.
+Most billing integrations include a mapping panel on the client detail view: "this Agency Beta client = this Stripe customer / HubSpot company / Nifty project". Once mapped, imports automatically associate records with the right client.
 
 If the mapping is missing, the import either skips the record or stages it as **Unassigned** so you can attach it later.
 

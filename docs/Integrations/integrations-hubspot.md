@@ -8,7 +8,7 @@ Connect HubSpot to import deals as plans, contacts as clients, and to pull conta
 
 ## Connecting
 
-1. Open **Agency Hub → Settings → Billing Integrations → HubSpot**.
+1. Open **Agency Beta → Settings → Billing Integrations → HubSpot**.
 2. Click **Connect HubSpot**.
 3. You're redirected to HubSpot's OAuth consent screen. Approve the requested scopes:
    - `crm.objects.contacts.read`

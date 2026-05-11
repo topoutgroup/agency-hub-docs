@@ -1,6 +1,6 @@
 ---
 title: Stripe
-excerpt: Import Stripe subscriptions as Agency Hub plans.
+excerpt: Import Stripe subscriptions as Agency Beta plans.
 ---
 # Stripe Integration
 
@@ -14,7 +14,7 @@ Connecting Stripe lets the hub import your active subscriptions, products, and p
    - Products
    - Prices
 2. Copy the `rk_live_...` (or `rk_test_...`) key.
-3. Open **Agency Hub → Settings → Billing Integrations → Stripe**.
+3. Open **Agency Beta → Settings → Billing Integrations → Stripe**.
 4. Paste the key and click **Connect**.
 5. The hub runs a test request and shows your account name on success.
 

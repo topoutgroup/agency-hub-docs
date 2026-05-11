@@ -15,7 +15,7 @@ SuiteDash is an all-in-one client portal and billing platform. The hub imports i
 ### Connecting
 
 1. In SuiteDash, generate an API key under **Tools → Integrations → API**.
-2. Open **Agency Hub → Settings → Billing Integrations → SuiteDash**.
+2. Open **Agency Beta → Settings → Billing Integrations → SuiteDash**.
 3. Paste the key and click **Connect**.
 
 ### What gets imported
@@ -41,9 +41,9 @@ WP Umbrella is a WordPress maintenance and uptime monitor. The hub imports its *
 ### Connecting
 
 1. In WP Umbrella, generate an API key under **Settings → API**.
-2. Open **Agency Hub → Settings → Billing Integrations → WP Umbrella**.
+2. Open **Agency Beta → Settings → Billing Integrations → WP Umbrella**.
 3. Paste the key and click **Connect**.
-4. Map each Agency Hub client to its corresponding WP Umbrella project.
+4. Map each Agency Beta client to its corresponding WP Umbrella project.
 
 ### What gets imported
 
@@ -53,7 +53,7 @@ WP Umbrella is a WordPress maintenance and uptime monitor. The hub imports its *
 
 - **Custom Works** — WP Umbrella's manually-entered support time. Their custom works endpoint is **write-only**: you can post entries to WP Umbrella from elsewhere, but you cannot fetch them back. Custom works recorded in WP Umbrella will not appear in the hub.
   
-  Workaround: log support time directly in Agency Hub (see [Hours Pool & Time Logs](/docs/hours-and-time-logs)). The hub is the source of truth for support time anyway.
+  Workaround: log support time directly in Agency Beta (see [Hours Pool & Time Logs](/docs/hours-and-time-logs)). The hub is the source of truth for support time anyway.
 
 ### Re-import
 

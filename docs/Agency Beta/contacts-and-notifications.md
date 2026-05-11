@@ -4,7 +4,7 @@ excerpt: Multiple contacts per client, claimed email domains, and per-contact em
 ---
 # Contacts & Notifications
 
-Most agency clients aren't a single mailbox. They are a small group of humans — an owner, a marketing lead, a developer, a billing contact. Agency Hub stores all of them as first-class **client contacts**, so each category of mail can fan out to exactly the right people.
+Most agency clients aren't a single mailbox. They are a small group of humans — an owner, a marketing lead, a developer, a billing contact. Agency Beta stores all of them as first-class **client contacts**, so each category of mail can fan out to exactly the right people.
 
 This page covers what you can configure and how the routing rules work. For the underlying repeater UI, see [Managing Clients → Contacts](/docs/managing-clients#contacts).
 
@@ -27,13 +27,13 @@ Each contact has five toggles, all off by default:
 | **Monthly reports** | The client's monthly summary — hours, tickets, deliverables. |
 | **Incident alerts** | Real-time alerts when an open incident is recorded against the client site. |
 | **Security alerts** | Critical-severity entries from the Security Audit log for this client. |
-| **Announcements** | Per-client announcements you publish from Agency Hub. |
+| **Announcements** | Per-client announcements you publish from Agency Beta. |
 
 Toggle whichever apply per contact. The collapsible **Email subscriptions** section keeps the form readable when most contacts only need one or two.
 
 ## Fan-out rules
 
-For each category of mail, Agency Hub picks recipients in this order:
+For each category of mail, Agency Beta picks recipients in this order:
 
 1. **Subscribed contacts.** Every contact at this client with the relevant `receives_*` toggle on.
 2. **Primary contact (fallback).** If no contact is subscribed, mail goes to the contact marked **Primary**.
@@ -66,11 +66,11 @@ You don't always have to add contacts by hand. Two sources auto-populate them:
 
 ### CMS plugin sync
 
-The Client View plugins (Agency Client View on WordPress, Drupal Client View on Drupal) periodically post the site's user accounts to Agency Hub. New users appear under the **Contacts** tab with `source = wp_plugin` or `drupal_plugin`. Agency Hub fills in **email**, **name**, and **role** if those fields are blank — it never overwrites information you've already entered.
+The Client View plugins (Agency Client View on WordPress, Drupal Client View on Drupal) periodically post the site's user accounts to Agency Beta. New users appear under the **Contacts** tab with `source = wp_plugin` or `drupal_plugin`. Agency Beta fills in **email**, **name**, and **role** if those fields are blank — it never overwrites information you've already entered.
 
 ### Same-domain match
 
-If a new email address comes in that doesn't match any contact, but its domain matches a claimed domain, Agency Hub adds it as a contact with `source = email_match`. You can then promote, edit, or delete it normally.
+If a new email address comes in that doesn't match any contact, but its domain matches a claimed domain, Agency Beta adds it as a contact with `source = email_match`. You can then promote, edit, or delete it normally.
 
 In both cases, auto-discovered contacts have all subscription toggles **off** — you opt them in deliberately.
 

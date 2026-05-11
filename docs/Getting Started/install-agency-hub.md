@@ -1,10 +1,10 @@
 ---
-title: Sign in to Agency Hub
+title: Sign in to Agency Beta
 excerpt: First sign-in, team setup, and inviting agency staff.
 ---
-# Sign in to Agency Hub
+# Sign in to Agency Beta
 
-Agency Hub is a **hosted product**. There is nothing to install on your agency's own server. You sign in to your team's URL with email + password (or your SSO provider, if configured) and start using the dashboard.
+Agency Beta is a **hosted product**. There is nothing to install on your agency's own server. You sign in to your team's URL with email + password (or your SSO provider, if configured) and start using the dashboard.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ Agency Hub is a **hosted product**. There is nothing to install on your agency's
 
 ## First sign-in
 
-1. Open your team's Agency Hub URL (sent in the welcome email).
+1. Open your team's Agency Beta URL (sent in the welcome email).
 2. Sign in with the credentials you set during signup.
 3. You land on the **Clients** dashboard. It is empty until you add your first client.
 
@@ -34,7 +34,7 @@ Open the team menu (top right) and step through the settings panels:
 | **Notifications** | Default toggles for renewal reminders, monthly reports, security alerts, and announcements. Per-client and per-contact overrides come later. |
 | **Integrations** | Connect Stripe, HubSpot, Nifty, SuiteDash, WP Umbrella, time-tracking, etc. Each integration has its own page under [Integrations](/docs/integrations-overview). |
 | **Client Plugin Settings** | Global defaults pushed to every client site — for example, whether clients can deactivate the plugin themselves. |
-| **Subscribe** | Your Agency Hub plan and billing details. |
+| **Subscribe** | Your Agency Beta plan and billing details. |
 
 ## Invite your team
 
@@ -55,4 +55,4 @@ Roles:
 - [Connect Hub to Client](/docs/connecting-agency-to-client) — generate an API key and pair the two.
 - [Add your first client](/docs/managing-clients) and attach a care plan.
 
-> 📘 **No agency-side server work.** You do not run Agency Hub on your own infrastructure. The only software your agency installs is on each client's site, via the [Client View plugin](/docs/install-client-view).
+> 📘 **No agency-side server work.** You do not run Agency Beta on your own infrastructure. The only software your agency installs is on each client's site, via the [Client View plugin](/docs/install-client-view).

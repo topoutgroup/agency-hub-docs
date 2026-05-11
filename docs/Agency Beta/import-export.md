@@ -4,7 +4,7 @@ excerpt: Back up your hub, restore from a snapshot, or migrate to a new server.
 ---
 # Import / Export
 
-The **Settings → Import/Export** tab is your insurance policy. Use it to take a snapshot of every Agency Hub setting and dataset before a migration, a major upgrade, or any kind of risky change.
+The **Settings → Import/Export** tab is your insurance policy. Use it to take a snapshot of every Agency Beta setting and dataset before a migration, a major upgrade, or any kind of risky change.
 
 ## What gets exported
 
@@ -23,13 +23,13 @@ The export file is a single JSON document, downloadable as a `.json` or `.zip`.
 
 ## Exporting
 
-1. Open **Agency Hub → Settings → Import/Export**.
+1. Open **Agency Beta → Settings → Import/Export**.
 2. Click **Download Export**.
 3. Save the file somewhere safe — it contains client emails and integration tokens.
 
 ## Importing
 
-1. Open **Agency Hub → Settings → Import/Export** on the destination site.
+1. Open **Agency Beta → Settings → Import/Export** on the destination site.
 2. Click **Choose File** and pick the export file.
 3. Choose the import mode:
    - **Merge** — add new rows; update existing rows by ID
@@ -42,7 +42,7 @@ The import runs synchronously and reports a summary of rows added / updated / sk
 
 The sequence:
 
-1. Install Agency Hub on the new server and activate it.
+1. Install Agency Beta on the new server and activate it.
 2. Export from the old server.
 3. Import on the new server in **Replace** mode.
 4. Regenerate API keys for each client. Existing clients won't authenticate with old keys until you re-paste the new key on each client site.

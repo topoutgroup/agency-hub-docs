@@ -8,7 +8,7 @@ Clients open tickets from the **Care Plan** page on their own WordPress admin. E
 
 ## Where to find them
 
-- **Agency Hub → Tickets** — cross-client inbox of all tickets
+- **Agency Beta → Tickets** — cross-client inbox of all tickets
 - **Client detail view → Tickets** — single-client thread
 
 The inbox supports a status filter and a month/year filter so you can scope to anything from "all open this week" to "everything from last quarter".

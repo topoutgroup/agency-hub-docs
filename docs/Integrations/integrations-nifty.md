@@ -4,7 +4,7 @@ excerpt: Push tickets to Nifty.pm as tasks, mapped per-client.
 ---
 # Nifty Integration
 
-Nifty.pm is a project management tool. The Nifty integration lets you push **support tickets from Agency Hub into Nifty as tasks** — useful when project work and support work share the same task board.
+Nifty.pm is a project management tool. The Nifty integration lets you push **support tickets from Agency Beta into Nifty as tasks** — useful when project work and support work share the same task board.
 
 The integration is **per-client**: each client maps to one Nifty project + one list within that project. Tasks created from a ticket land in that list.
 
@@ -18,7 +18,7 @@ The integration is **per-client**: each client maps to one Nifty project + one l
    https://yourhub.com/wp-json/agency-hub/v1/nifty-callback
    ```
 3. Copy the client ID and client secret.
-4. Open **Agency Hub → Settings → Billing Integrations → Nifty**.
+4. Open **Agency Beta → Settings → Billing Integrations → Nifty**.
 5. Paste the client ID and secret, then click **Connect Nifty**.
 6. Approve the OAuth scopes on Nifty's consent screen.
 7. The integration row shows your workspace name on success.

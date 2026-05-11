@@ -4,7 +4,7 @@ excerpt: Add, edit, configure, and assign contacts to the clients connected to y
 ---
 # Managing Clients
 
-The **Clients** screen is the home base of Agency Hub. Every client site you have a connection with shows up here, with status, current plan, hours used this period, last sync time, and an open ticket count. Click a row to drill into a single-client detail view; click the hover **Edit** action to open the edit form directly.
+The **Clients** screen is the home base of Agency Beta. Every client site you have a connection with shows up here, with status, current plan, hours used this period, last sync time, and an open ticket count. Click a row to drill into a single-client detail view; click the hover **Edit** action to open the edit form directly.
 
 ## Client list columns
 
@@ -43,7 +43,7 @@ The view header also exposes:
 
 ## Contacts
 
-Most agency clients have several people you correspond with — an owner, a marketing lead, a developer. Agency Hub stores all of them as first-class **client contacts**, so renewal reminders, monthly reports, security alerts, and announcements can fan out to the right humans instead of a single legacy mailbox.
+Most agency clients have several people you correspond with — an owner, a marketing lead, a developer. Agency Beta stores all of them as first-class **client contacts**, so renewal reminders, monthly reports, security alerts, and announcements can fan out to the right humans instead of a single legacy mailbox.
 
 Open the client detail view → **Contacts** tab. The tab has two repeaters:
 
@@ -60,11 +60,11 @@ Each contact has:
 | Primary contact | One contact per client. Setting a new primary automatically demotes the previous one. |
 | Email subscriptions (collapsible) | Per-contact toggles for **Renewal reminders**, **Monthly reports**, **Incident alerts**, **Security alerts**, **Announcements** |
 
-If at least one contact has **Renewal reminders** enabled, renewal mail goes to those contacts. If none are subscribed, Agency Hub falls back to the primary contact, then to the legacy `Client.email`. The same fan-out applies to monthly reports, security alerts, and announcements via their respective toggles.
+If at least one contact has **Renewal reminders** enabled, renewal mail goes to those contacts. If none are subscribed, Agency Beta falls back to the primary contact, then to the legacy `Client.email`. The same fan-out applies to monthly reports, security alerts, and announcements via their respective toggles.
 
 ### Claimed email domains
 
-The second repeater on the Contacts tab claims **email domains** for this client. When inbound mail or a third-party integration looks up "what client does this email belong to?", Agency Hub:
+The second repeater on the Contacts tab claims **email domains** for this client. When inbound mail or a third-party integration looks up "what client does this email belong to?", Agency Beta:
 
 1. Looks for an exact contact email match.
 2. Falls back to matching the sender's email domain against the client's claimed domains.
@@ -76,8 +76,8 @@ Add a domain like `acme.com` and any future correspondence from `someone@acme.co
 
 Two sources auto-add contacts:
 
-- **Same-domain match** — when a new email matches a claimed domain but isn't already a known contact, Agency Hub adds them as a contact with `source = email_match`.
-- **CMS plugin sync** — Agency Client View (WordPress) and Drupal Client View can post the site's user accounts to Agency Hub via `POST /api/agency-hub/v1/contacts/sync`. Discovered users appear with `source = wp_plugin` or `source = drupal_plugin`. Existing fields are never clobbered — only blanks are filled in.
+- **Same-domain match** — when a new email matches a claimed domain but isn't already a known contact, Agency Beta adds them as a contact with `source = email_match`.
+- **CMS plugin sync** — Agency Client View (WordPress) and Drupal Client View can post the site's user accounts to Agency Beta via `POST /api/agency-hub/v1/contacts/sync`. Discovered users appear with `source = wp_plugin` or `source = drupal_plugin`. Existing fields are never clobbered — only blanks are filled in.
 
 You can promote, edit, or delete any auto-discovered contact freely.
 

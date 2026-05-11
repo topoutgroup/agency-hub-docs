@@ -8,7 +8,7 @@ A **care plan** is a reusable template that bundles together services, addons, a
 
 ## Where plans live
 
-Plans are managed under **Agency Hub → Plans**. Each plan stores:
+Plans are managed under **Agency Beta → Plans**. Each plan stores:
 
 - **Name** — e.g. "Standard Care", "Premium Care"
 - **Allotted hours per period**
@@ -19,7 +19,7 @@ Plans are managed under **Agency Hub → Plans**. Each plan stores:
 
 ## Creating a plan
 
-1. Open **Agency Hub → Plans → Add New**.
+1. Open **Agency Beta → Plans → Add New**.
 2. Fill in name, allotted hours, billing cycle, minimum term.
 3. Add services one per row. Each becomes a checkmark line on the client's care plan page.
 4. Add addons one per row. These display in the **Available Addons** section so clients know what they can upgrade to.

@@ -4,7 +4,7 @@ excerpt: Roles, capabilities, audit log, and security signals.
 ---
 # Security & Audit Logs
 
-Agency Hub ships with a granular role / capability system and an optional **Security Audit** extension that records every meaningful action in an audit log. Both client-side and hub-side events are captured — the client plugin sends its events back to the hub on each sync, so you have one consolidated log across every site you manage.
+Agency Beta ships with a granular role / capability system and an optional **Security Audit** extension that records every meaningful action in an audit log. Both client-side and hub-side events are captured — the client plugin sends its events back to the hub on each sync, so you have one consolidated log across every site you manage.
 
 ## Capabilities
 
@@ -24,7 +24,7 @@ Default mappings:
 
 ## Audit log
 
-When the **Security Audit** extension is enabled (under **Agency Hub → Extensions**), every state-changing action writes a row to the audit log. Open **Agency Hub → Security Logs** to view it.
+When the **Security Audit** extension is enabled (under **Agency Beta → Extensions**), every state-changing action writes a row to the audit log. Open **Agency Beta → Security Logs** to view it.
 
 Logged events include:
 

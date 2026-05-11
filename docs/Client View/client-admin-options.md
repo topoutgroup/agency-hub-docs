@@ -4,7 +4,7 @@ excerpt: Setup screen, dashboard replacement, hide-from-list, and reset.
 ---
 # Client-side Admin Options
 
-The Client View plugin (WordPress or Drupal flavor) has a thin admin layer on the client side. Most settings are pushed down from Agency Hub during sync; only connection settings are configured locally.
+The Client View plugin (WordPress or Drupal flavor) has a thin admin layer on the client side. Most settings are pushed down from Agency Beta during sync; only connection settings are configured locally.
 
 ## Setup screen
 
@@ -12,14 +12,14 @@ Until the connection is configured, the **Care Plan** page displays a setup form
 
 | Field | What to enter |
 |---|---|
-| **Agency Hub URL** | Your Agency Hub team URL, including `https://` |
+| **Agency Beta URL** | Your Agency Beta team URL, including `https://` |
 | **API Key** | The key the agency generated for this client |
 
 Or one **Hub Key** field if the agency issued a bundled key. Clicking **Connect** runs a status check (`GET /wp-json/agency-client-view/v1/status` on the WordPress side, or `/jsonapi/drupal-client-view/v1/status` on Drupal). On success, the form is replaced with the live Care Plan view.
 
 ## Resetting the connection
 
-If the API key has been rotated by the agency or you need to point the client at a different Agency Hub team:
+If the API key has been rotated by the agency or you need to point the client at a different Agency Beta team:
 
 ### WordPress
 
@@ -37,7 +37,7 @@ This is also exposed as `POST /wp-json/agency-client-view/v1/reset` for super-ad
 
 ## Dashboard link replacement (WordPress only)
 
-When **Replace Dashboard Link** is enabled in Agency Hub for this client, the standard WordPress **Dashboard** menu item is removed and replaced with a direct link to **Care Plan**. The client lands on the Care Plan page first by default.
+When **Replace Dashboard Link** is enabled in Agency Beta for this client, the standard WordPress **Dashboard** menu item is removed and replaced with a direct link to **Care Plan**. The client lands on the Care Plan page first by default.
 
 This only takes effect after the next sync — the client side reads the flag from the synced payload.
 
@@ -58,19 +58,19 @@ The client plugin exposes endpoints for advanced workflows. Paths shown are Word
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /wp-json/agency-client-view/v1/sso` | Agency Hub mints a one-time login token; the client side validates and signs the user in. |
-| `POST /wp-json/agency-client-view/v1/provision/admin` | Agency Hub provisions a new admin user on the client site (e.g. for emergency access). |
+| `POST /wp-json/agency-client-view/v1/sso` | Agency Beta mints a one-time login token; the client side validates and signs the user in. |
+| `POST /wp-json/agency-client-view/v1/provision/admin` | Agency Beta provisions a new admin user on the client site (e.g. for emergency access). |
 | `GET /wp-json/agency-client-view/v1/users` | List users on the client site. |
 | `GET /wp-json/agency-client-view/v1/users/access` | List users with a specific role. |
-| `POST /wp-json/agency-client-view/v1/contacts/sync` | Plugin reports user accounts back to Agency Hub so they appear under the client's **Contacts** tab. |
+| `POST /wp-json/agency-client-view/v1/contacts/sync` | Plugin reports user accounts back to Agency Beta so they appear under the client's **Contacts** tab. |
 
 All endpoints require the `X-Agency-API-Key` header. SSO and provisioning are off by default; the agency has to opt in per client.
 
 ## What the client cannot change
 
-- Plan name, hours, services, addons — all pushed from Agency Hub
-- Quick links — pushed from Agency Hub
-- Branding — pushed from Agency Hub
-- Sync schedule — controlled by Agency Hub
+- Plan name, hours, services, addons — all pushed from Agency Beta
+- Quick links — pushed from Agency Beta
+- Branding — pushed from Agency Beta
+- Sync schedule — controlled by Agency Beta
 
-This is intentional: Agency Hub is the source of truth.
+This is intentional: Agency Beta is the source of truth.

@@ -6,7 +6,7 @@ excerpt: Cross-client reports and broadcast announcements.
 
 ## Reports
 
-**Agency Hub → Reports** is a cross-client view that surfaces utilisation patterns and ticket trends. Use it for retainer reviews and capacity planning.
+**Agency Beta → Reports** is a cross-client view that surfaces utilisation patterns and ticket trends. Use it for retainer reviews and capacity planning.
 
 ### Available reports
 
@@ -38,7 +38,7 @@ Announcements are messages broadcast to **every connected client site** at once.
 
 ### Creating an announcement
 
-1. Open **Agency Hub → Announcements**.
+1. Open **Agency Beta → Announcements**.
 2. Click **Add Announcement**.
 3. Fill in:
    - **Title**

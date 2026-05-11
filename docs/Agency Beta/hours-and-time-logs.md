@@ -55,7 +55,7 @@ See [Time tracking integrations](/docs/time-tracking-integrations).
 
 ## Filtering and reports
 
-The time-logs panel supports a month/year filter and is fully searchable. For multi-client and historical views, use **Agency Hub → Reports** (see [Reports & Announcements](/docs/reports-and-announcements)).
+The time-logs panel supports a month/year filter and is fully searchable. For multi-client and historical views, use **Agency Beta → Reports** (see [Reports & Announcements](/docs/reports-and-announcements)).
 
 ## What the client sees
 

@@ -1,10 +1,10 @@
 ---
 title: Sync
-excerpt: How and when the agency hub pushes data to client sites.
+excerpt: How and when Agency Beta pushes data to client sites.
 ---
 # Sync
 
-Sync is the process of building a JSON payload of plan + hours + task log + quick links + review link, and POSTing it to the client site at `/wp-json/agency-client-view/v1/sync`. The client side validates the API key, replaces its `acv_plan_data` option with the payload, and renders the new state on the next admin page load.
+Sync is how Agency Beta keeps each client's care plan page up to date. We bundle the plan, hours, task log, quick links, and review link and post the package to the client site. The client plugin checks the API key and refreshes the dashboard the next time someone loads their admin.
 
 ## Settings
 
@@ -12,20 +12,20 @@ Open **Agency Beta → Settings → Sync** to set the global defaults:
 
 | Setting | Default | Notes |
 |---|---|---|
-| **Auto-sync schedule** | Daily | Choose hourly / daily / weekly |
-| **Auto-sync time** | 03:00 | Site time zone |
-| **Retry on failure** | On | If a push fails, retry on the next cron tick |
-| **Concurrency** | 1 | Number of clients pushed at once |
+| **Auto-sync schedule** | Daily | Hourly, daily, or weekly |
+| **Auto-sync time** | 03:00 | Your workspace time zone |
+| **Retry on failure** | On | If a push fails, we try again on the next run |
+| **Concurrency** | 1 | How many clients are pushed at once |
 
-When you save these settings, `AH_Sync::reschedule()` clears the existing `ah_cron_sync` event and re-registers it with the new interval.
+Saving these settings reschedules the background job on the new cadence — no manual restart needed.
 
 ## Per-client auto-sync
 
-Every client has an **Auto-sync** toggle on the detail view. The cron job loops `ah_clients` for `auto_sync = 1` and calls `push_to_client()` for each. Turn this off to pause syncs for one client without changing global settings.
+Every client has an **Auto-sync** toggle on the detail view. The scheduled job only pushes to clients with this turned on. Switch it off to pause syncs for one client without changing your global settings.
 
 ## Manual sync
 
-From the client detail view, click **Sync Now**. The button hits the `wp_ajax_ah_sync_client` AJAX handler, which builds the payload and posts it synchronously. You see the result — success, an HTTP error, or a connection error — right in the UI.
+From the client detail view, click **Sync Now**. We build the payload and push it on the spot. You see the result — success, a server error, or a connection error — right in the UI.
 
 Use manual sync after:
 
@@ -36,6 +36,8 @@ Use manual sync after:
 - Toggling **Replace dashboard link** or **Hide from plugin list**
 
 ## What's in a sync payload
+
+The exact shape is a JSON document with a small set of top-level keys:
 
 ```json
 {
@@ -60,22 +62,17 @@ Use manual sync after:
 }
 ```
 
-## Sync vs scheduled cron
+## Scheduled vs on-demand
 
-The scheduled cron is `ah_cron_sync`. Its callback `AH_Sync::run_scheduled_sync()`:
+Agency Beta runs the scheduled sync in the background. For each active client with auto-sync on, we build the payload, push it to the client site, and log success or failure to the audit log. Failures are reported to your error tracker if you have one connected.
 
-1. Loops every active client with `auto_sync = 1`.
-2. For each, builds the payload and calls `wp_remote_post()` to the client's sync endpoint.
-3. Logs success/failure to the audit log.
-4. Captures errors to Sentry with a `sync` context.
-
-If you rely on real-time updates rather than scheduled ones, use a system cron (`wp cron event run --due-now`) on a tighter interval, or just rely on **Sync Now** when you make changes.
+If you need updates faster than the schedule allows, use **Sync Now** when you make a change. The scheduled run is meant as a safety net, not the primary way to keep clients current.
 
 ## Push fails — what now?
 
-- **HTTP 401** — the API key on the client side is missing or doesn't match the hub's hash. Regenerate.
-- **HTTP 404** — client URL is wrong, or the REST namespace is blocked.
-- **HTTP 5xx** — client site is broken; check WP error logs there.
-- **No response** — firewall, DNS, or the client site is down.
+- **Authentication error** — the API key on the client side is missing or no longer matches. Regenerate it from the client detail view.
+- **Not found** — the client URL is wrong, or the companion plugin isn't installed.
+- **Server error** — the client site is having problems; check it directly.
+- **No response** — firewall, DNS, or the client site is offline.
 
-Failures don't block the rest of the cron run; the loop continues.
+Failures don't block the rest of the run; the next client in the queue still gets pushed.

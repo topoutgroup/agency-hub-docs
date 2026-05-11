@@ -6,76 +6,59 @@ excerpt: Push tickets to Nifty.pm as tasks, mapped per-client.
 
 Nifty.pm is a project management tool. The Nifty integration lets you push **support tickets from Agency Beta into Nifty as tasks** — useful when project work and support work share the same task board.
 
-The integration is **per-client**: each client maps to one Nifty project + one list within that project. Tasks created from a ticket land in that list.
-
-> The Nifty mapping UI is gated behind the `nifty-mapping` LaunchDarkly flag. If you don't see the project / list dropdowns on the client card, ensure the flag is enabled for your environment.
+The integration is **per-client**: each client maps to one Nifty project plus one list inside that project. Tasks created from a ticket land in that list.
 
 ## Connecting
 
 1. In Nifty, create an OAuth app under **Settings → API**.
-2. Set the redirect URI to:
-   ```
-   https://yourhub.com/wp-json/agency-hub/v1/nifty-callback
-   ```
+2. Set the redirect URI to the OAuth callback URL shown in **Settings → Billing Integrations → Nifty** on your workspace.
 3. Copy the client ID and client secret.
 4. Open **Agency Beta → Settings → Billing Integrations → Nifty**.
 5. Paste the client ID and secret, then click **Connect Nifty**.
 6. Approve the OAuth scopes on Nifty's consent screen.
-7. The integration row shows your workspace name on success.
+7. The integration row shows your Nifty workspace name when the connection is healthy.
 
 ## Mapping a client to a Nifty project
 
-On the client detail view (with the `nifty-mapping` flag on):
+On the client detail view:
 
-1. Pick the **Nifty project** from the dropdown. Stored in option `ah_client_nifty_{client_id}`.
-2. Pick a **List** from the dropdown that loads. The list ID is stored in option `ah_client_nifty_task_group_{client_id}` and is passed as `task_group_id` when creating tasks.
+1. Pick the **Nifty project** from the dropdown.
+2. Pick a **List** from the dropdown that loads.
 3. Click **Save**.
+
+If the dropdowns don't appear, the Nifty integration may not be enabled for your account — contact support to turn it on.
 
 ## Creating a task from a ticket
 
-On any open ticket, click **Push to Nifty**. The hub:
+On any open ticket, click **Push to Nifty**. We:
 
-1. Builds a `POST /tasks` payload with:
-   - `name` — the ticket subject
-   - `task_group_id` — the list mapped to this client
-   - `labels` — a single label derived from the ticket priority (see below)
-2. Sends the payload with the bearer access token.
-3. Stores the returned task ID against the ticket so subsequent pushes update rather than duplicate.
+1. Create a task in the mapped list with the ticket subject as the name.
+2. Tag it with the right priority label (see mapping below).
+3. Remember the task we created so subsequent pushes update it instead of duplicating.
 
 ## Priority → label mapping
 
-Nifty uses workspace-wide **labels** (called **Tags** in their UI) instead of priority. The hub maps:
+Nifty uses workspace-wide **labels** (called **Tags** in their UI) instead of priority. We map:
 
-| Hub priority | Nifty label name |
+| Ticket priority | Nifty label name |
 |---|---|
-| `urgent` / `high` | High Priority |
-| `normal` | Medium Priority |
-| `low` | Low Priority |
+| Urgent / High | High Priority |
+| Normal | Medium Priority |
+| Low | Low Priority |
 
-Labels are fetched via `GET /labels?type=0&limit=100&offset=0` and cached for 1 hour as `ah_nifty_label_map` (transient). If a label name doesn't exist in your workspace, the task is created without a label and a warning is logged.
+If a matching label doesn't exist in your Nifty workspace, the task is created without one and a warning shows up in your Security Logs. Create the labels in Nifty to fix it.
 
 ## Token expiry caveat
 
-Nifty access tokens expire after roughly 1 hour. The hub attempts to refresh using `grant_type=refresh_token`, but Nifty's refresh endpoint **consistently returns error code 999**, which is broken on Nifty's side.
+Nifty access tokens expire after roughly 1 hour. Their refresh endpoint is currently broken (returns an error code 999), so we can't refresh access automatically.
 
-**Workarounds the hub applies:**
+**What we do about it:**
 
-- On refresh failure, the expired access token is used as a fallback for one more attempt (so a task creation in flight when the token expires still has a chance of succeeding).
-- Beyond that, you must re-authorize manually under **Settings → Billing Integrations → Nifty → Reconnect**, which re-runs the OAuth flow.
+- On refresh failure, we try the existing token one more time so an in-flight push still has a chance.
+- After that, you'll see a **Reconnect Nifty** banner. Click it to re-run the OAuth flow.
 
-For active integrations, expect to reconnect roughly hourly until Nifty fixes their refresh-token endpoint.
+Expect to reconnect roughly hourly until Nifty fixes their refresh endpoint.
 
-## Endpoints used
+## Need API details?
 
-| Method | Path | Notes |
-|---|---|---|
-| `GET` | `/projects` | Lists Nifty projects (response key: `projects`) |
-| `GET` | `/milestones?project_id=X&is_list=true` | Lists — milestones with `is_list=true` are what Nifty UI calls "Lists" |
-| `GET` | `/labels?type=0&limit=100&offset=0` | Workspace-wide task labels (`type=0` for task labels) |
-| `POST` | `/tasks` | Create a task (`name`, `task_group_id`, optional `labels` array, optional `priority` 1-4) |
-
-Known bad endpoints: `/task_groups` (with underscore) does not exist; `/taskgroups?project_id=X` and `/taskgroups?milestone_id=X` both return HTTP 400.
-
-## Observability
-
-All Nifty failures (token refresh errors, task creation errors, label fetch errors) are captured to Sentry via `AH_Nifty::capture()` with a `nifty` context block. LaunchDarkly evaluations of the `nifty-mapping` flag are attached to those events automatically.
+If you're building against the Nifty endpoints directly, see the [REST API reference](/docs/rest-api-reference). All Nifty failures (token refresh, task creation, label sync) show up in your **Security Logs** with a `nifty` tag.

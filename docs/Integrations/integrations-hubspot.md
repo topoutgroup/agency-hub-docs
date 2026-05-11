@@ -15,12 +15,8 @@ Connect HubSpot to import deals as plans, contacts as clients, and to pull conta
    - `crm.objects.companies.read`
    - `crm.objects.deals.read`
    - `crm.objects.line_items.read`
-4. After approval, HubSpot redirects back to:
-   ```
-   admin.php?page=agency-hub-settings&tab=billing&hubspot_callback=1
-   ```
-   The hub captures the auth code, exchanges it for tokens, and stores them encrypted.
-5. The integration row shows your portal name on success.
+4. After approval, HubSpot redirects you back to Agency Beta and we finish the connection. Tokens are stored encrypted.
+5. The integration row shows your HubSpot portal name once connected.
 
 ## What gets imported
 
@@ -42,7 +38,7 @@ This context appears in a sidebar so support staff can see the commercial relati
 
 ## Token refresh
 
-HubSpot access tokens expire after 30 minutes. The hub uses the refresh token automatically; no manual reconnect is needed unless you revoke the app from HubSpot's side.
+HubSpot access tokens expire after 30 minutes. Agency Beta refreshes them automatically — you don't need to reconnect unless you revoke the app from HubSpot's side.
 
 ## Disconnecting
 
@@ -50,10 +46,4 @@ Click **Disconnect** on the HubSpot row. The tokens are deleted; previous import
 
 ## Webhooks (optional)
 
-For real-time updates, register a HubSpot webhook subscription on `deal.propertyChange` and `contact.creation` pointing to:
-
-```
-POST https://yourhub.com/wp-json/agency-hub/v1/hubspot-webhook
-```
-
-The hub validates the signature using your HubSpot client secret.
+For real-time updates instead of scheduled imports, set up HubSpot webhooks on the `deal.propertyChange` and `contact.creation` events. The webhook URL and signing secret are shown on the HubSpot integration row once connected. We validate every incoming webhook against the secret before accepting it.

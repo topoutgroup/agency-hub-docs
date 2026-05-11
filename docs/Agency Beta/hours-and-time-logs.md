@@ -4,17 +4,17 @@ excerpt: Log time, track the hours pool, and surface a task log on the client si
 ---
 # Hours Pool & Time Logs
 
-The hours pool is the headline number on every client's care plan page: **3.5 of 5 hours used this month**. It is calculated entirely from rows in `ah_time_logs` — no separate counter is ever stored, and no manual reset is ever needed at the start of a new period.
+The hours pool is the headline number on every client's care plan page: **3.5 of 5 hours used this month**. It's recalculated live from your time entries — no counter is stored, and you never need to manually reset anything at the start of a new period.
 
 ## How the hours pool is calculated
 
-1. Look up the client's plan and `plan_start_date`.
-2. Walk forward from `plan_start_date` in `billing_cycle`-sized chunks until "today" lands inside one chunk — that's the **current billing period**.
-3. Sum `minutes` from `ah_time_logs` for entries whose `log_date` falls in that range.
+1. Look up the client's plan and start date.
+2. Step forward from the plan start in billing-cycle-sized chunks until "today" lands inside one — that's the **current billing period**.
+3. Add up the minutes from all time entries dated inside that range.
 4. Divide by 60 to get **used hours**.
-5. **Allotted minus used** = remaining (clamped to zero).
+5. **Allotted minus used** = remaining (never goes below zero).
 
-The calculation lives in `AH_Time_Logs::get_hours_used_this_period()`. Because it always recomputes from raw rows, you can edit, delete, or import time entries at any time and the hours pool stays accurate.
+Because the pool is always recomputed from your raw entries, you can edit, delete, or import time at any time and the headline number stays accurate.
 
 ## Logging time manually
 
@@ -38,7 +38,7 @@ If you connect a time tracking integration under **Settings → Time Tracking**,
 - **Clockify** — pulls time entries by workspace project
 - **WP Umbrella** — pulls process logs (custom works are write-only on Umbrella's side and cannot be imported)
 
-Imports are deduplicated by `external_source` + `external_id`, so re-running the import is safe.
+Imports are deduplicated automatically — re-running an import is always safe and never creates double entries.
 
 See [Time tracking integrations](/docs/time-tracking-integrations).
 

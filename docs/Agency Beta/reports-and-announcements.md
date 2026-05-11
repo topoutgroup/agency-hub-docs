@@ -30,7 +30,7 @@ Totals are computed live from each client's plan price, discount, and billing cy
 
 ### Per-client report
 
-Every client also has a single-client report at `/wp-json/agency-hub/v1/reports/{client_id}`. This is the same data the Reports page renders, scoped to one client. Useful for embedding into your own internal dashboards.
+Every client also has a single-client report available via the API. This is the same data the Reports page renders, scoped to one client — useful for embedding into your own internal dashboards. See the [REST API reference](/docs/rest-api-reference) for the endpoint.
 
 ## Announcements
 

@@ -42,8 +42,8 @@ wp plugin install /path/to/agency-client-view.zip --activate
 ### What activation does
 
 - Adds the **Care Plan** menu (top-level) in WP Admin
-- Registers REST routes under `/wp-json/agency-client-view/v1/...`
-- Stores nothing in the database until the connection is configured — plan data lives in the `acv_plan_data` option once the first sync runs
+- Registers a small set of secure endpoints used only by Agency Beta and the plugin itself
+- Stores nothing on the site until the connection is configured — plan data only lands after the first successful sync
 
 ## Drupal: Drupal Client View
 
@@ -71,9 +71,9 @@ A new menu link, **Care Plan**, is added under **Manage**.
 
 ### What activation does
 
-- Registers REST routes under `/jsonapi/drupal-client-view/v1/...`
+- Registers a small set of secure endpoints used only by Agency Beta and the module itself
 - Adds a **Care Plan** route at `/admin/care-plan`
-- Plan data is cached in the `drupal_client_view.plan_data` config object after the first sync
+- Plan data is cached on the site after the first successful sync
 
 ## What the client sees
 
@@ -90,7 +90,7 @@ Next: [Connect agency to client](/docs/connecting-agency-to-client).
 
 Agency Beta can push two settings down to the client during a sync:
 
-- **`hide_from_plugin_list`** — hides the plugin from the WP **Plugins** list (or the Drupal **Extend** list) so the client cannot deactivate or uninstall it.
-- **`replace_dashboard_link`** — replaces the standard **Dashboard** menu link with a direct link to the **Care Plan** page (WordPress only).
+- **Hide from plugin list** — hides the plugin from the WordPress **Plugins** list (or the Drupal **Extend** list) so the client cannot deactivate or uninstall it.
+- **Replace dashboard link** — replaces the standard **Dashboard** menu link with a direct link to the **Care Plan** page (WordPress only).
 
 See [Managing Clients](/docs/managing-clients) for how to enable these per client.

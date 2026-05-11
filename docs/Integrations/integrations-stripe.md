@@ -4,7 +4,7 @@ excerpt: Import Stripe subscriptions as Agency Beta plans.
 ---
 # Stripe Integration
 
-Connecting Stripe lets the hub import your active subscriptions, products, and prices and turn them into draft plans. Useful when each retainer maps to a recurring Stripe subscription.
+Connecting Stripe lets Agency Beta import your active subscriptions, products, and prices and turn them into draft plans. Useful when each retainer maps to a recurring Stripe subscription.
 
 ## Connecting
 
@@ -13,20 +13,20 @@ Connecting Stripe lets the hub import your active subscriptions, products, and p
    - Subscriptions
    - Products
    - Prices
-2. Copy the `rk_live_...` (or `rk_test_...`) key.
+2. Copy the restricted key (starts with `rk_live_...` or `rk_test_...`).
 3. Open **Agency Beta → Settings → Billing Integrations → Stripe**.
 4. Paste the key and click **Connect**.
-5. The hub runs a test request and shows your account name on success.
+5. We run a test request and show your Stripe account name once it succeeds.
 
 ## Importing
 
-Click **Import Plans** on the integration row. The hub:
+Click **Import Plans** on the integration row. Agency Beta:
 
-1. Fetches active subscriptions paginated.
+1. Fetches your active Stripe subscriptions.
 2. For each, looks up the customer and the price.
-3. Maps the price's `recurring.interval` to a billing cycle (`month` → monthly, `year` → annual, etc.).
-4. Stages a draft plan with the product name and the price's nickname / amount.
-5. Stages a draft client (using the Stripe customer email) if no matching client exists in the hub.
+3. Maps the price's interval to a billing cycle (monthly, annual, etc.).
+4. Stages a draft plan with the product name and the price's nickname or amount.
+5. Stages a draft client (using the Stripe customer email) if no matching client already exists.
 
 Drafts appear under **Plans** and **Clients** with a **Draft** badge. Review and publish each before they go into production.
 
@@ -39,17 +39,11 @@ On the client detail view, the **Stripe** panel shows the matched customer (or a
 
 ## What syncs back to Stripe
 
-Nothing. The integration is import-only. Cancellations, plan changes, and pricing updates are made in Stripe and pulled into the hub on the nightly import. The hub never writes to Stripe.
+Nothing. The integration is import-only. Cancellations, plan changes, and pricing updates are made in Stripe and pulled into Agency Beta on the nightly import. We never write to your Stripe account.
 
 ## Webhooks (optional)
 
-For near-real-time updates, register a Stripe webhook pointing to:
-
-```
-POST https://yourhub.com/wp-json/agency-hub/v1/stripe-webhook
-```
-
-Subscribe to `customer.subscription.updated`, `.deleted`, and `invoice.paid`. The hub validates the signature against your webhook secret, set under **Settings → Billing Integrations → Stripe → Webhook secret**.
+For near-real-time updates instead of waiting for the nightly import, set up Stripe webhooks. The webhook URL and signing secret are shown on the Stripe integration row. Subscribe to subscription updates, cancellations, and paid invoices. We validate every incoming webhook against the signing secret before accepting it.
 
 ## Disconnecting
 

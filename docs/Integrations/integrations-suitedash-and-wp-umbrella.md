@@ -6,11 +6,11 @@ excerpt: >-
 ---
 # SuiteDash & WP Umbrella
 
-These two integrations are grouped because they share a similar setup pattern (single API key) and similar limitations (read-only on the agency hub side).
+These two integrations are grouped because they share a similar setup pattern (single API key) and similar limitations (Agency Beta only reads from them — we never write back).
 
 ## SuiteDash
 
-SuiteDash is an all-in-one client portal and billing platform. The hub imports invoices and recurring billing items so you can correlate retainer hours with billing reality.
+SuiteDash is an all-in-one client portal and billing platform. Agency Beta imports invoices and recurring billing items so you can correlate retainer hours with billing reality.
 
 ### Connecting
 
@@ -24,7 +24,7 @@ SuiteDash is an all-in-one client portal and billing platform. The hub imports i
 - Recurring billing schedules
 - Customer records (used to match to existing clients by email)
 
-Imported invoices appear under **Reports → Billing** alongside the hub's hours-utilisation data.
+Imported invoices appear under **Reports → Billing** alongside your hours-utilisation data.
 
 ### Mapping a client to a SuiteDash customer
 
@@ -36,7 +36,7 @@ Delete the API key. Imported invoice records are preserved.
 
 ## WP Umbrella
 
-WP Umbrella is a WordPress maintenance and uptime monitor. The hub imports its **process logs** — the work records WP Umbrella generates when it runs scheduled updates / backups / scans.
+WP Umbrella is a WordPress maintenance and uptime monitor. Agency Beta imports its **process logs** — the work records WP Umbrella generates when it runs scheduled updates / backups / scans.
 
 ### Connecting
 
@@ -47,22 +47,22 @@ WP Umbrella is a WordPress maintenance and uptime monitor. The hub imports its *
 
 ### What gets imported
 
-- **Process logs** — plugin / theme / core update events, backups, security scans. Each is created as a time log row in `ah_time_logs` with `source = 'wp_umbrella'`. The default minute count is configurable per process type.
+- **Process logs** — plugin / theme / core update events, backups, security scans. Each becomes a time entry on the client, tagged with WP Umbrella as the source. The default minute count is configurable per process type.
 
 ### What's NOT imported
 
-- **Custom Works** — WP Umbrella's manually-entered support time. Their custom works endpoint is **write-only**: you can post entries to WP Umbrella from elsewhere, but you cannot fetch them back. Custom works recorded in WP Umbrella will not appear in the hub.
-  
-  Workaround: log support time directly in Agency Beta (see [Hours Pool & Time Logs](/docs/hours-and-time-logs)). The hub is the source of truth for support time anyway.
+- **Custom Works** — WP Umbrella's manually-entered support time. Their endpoint for this is write-only — we can't fetch those entries back into Agency Beta.
+
+  Workaround: log support time directly in Agency Beta (see [Hours Pool & Time Logs](/docs/hours-and-time-logs)). Your workspace is the source of truth for support time anyway.
 
 ### Re-import
 
-The **Re-import** button on the WP Umbrella row pages back through every process log for the past 12 months and applies dedup. Use it after fixing a project mapping or after a long disconnection.
+The **Re-import** button on the WP Umbrella row pulls every process log from the past 12 months and dedupes against what you already have. Use it after fixing a project mapping or after a long disconnection.
 
-### Pagination & error handling
+### Error handling
 
-The importer pages through results and tolerates per-page failures. Errors are logged to the audit log; the import continues for the remaining pages.
+If a page of results fails, we log the error to your audit log and continue with the next page — a single bad page doesn't kill the whole import.
 
 ### Disconnecting
 
-Delete the API key. Imported process logs remain in `ah_time_logs`.
+Delete the API key. Imported process logs remain in your time entries.

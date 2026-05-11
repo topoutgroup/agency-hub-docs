@@ -58,7 +58,7 @@ A call-to-action button (typically Google review URL) that the client can click 
 
 ## When data refreshes
 
-The page renders from the cached `acv_plan_data` option. The cache is updated:
+The page renders from the most recent sync payload, cached locally on the client site. The cache is updated:
 
 - When the agency hub pushes a sync (auto or manual)
 - When the client connects for the first time

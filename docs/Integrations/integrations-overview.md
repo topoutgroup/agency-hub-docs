@@ -8,12 +8,12 @@ excerpt: >-
 
 Agency Beta works without any integrations — you can manually create plans, log time, and reply to tickets. Integrations are **additive**: they import data from external systems so you don't have to enter it twice.
 
-Every integration class implements one or both of:
+Every integration falls into one of two buckets:
 
-- `fetch_plans()` — pulls plan / subscription data (billing integrations)
-- `fetch_time_entries($client_id)` — pulls time entries (time-tracking integrations)
+- **Billing** — pulls plan and subscription data from your billing tool
+- **Time tracking** — pulls time entries from your time-tracking tool
 
-Imported records are deduplicated by `external_source` + `external_id`, so re-running an import is safe.
+Imported records are deduplicated automatically, so re-running an import is always safe and never creates duplicates.
 
 ## Available integrations
 
@@ -52,12 +52,12 @@ Most billing integrations include a mapping panel on the client detail view: "th
 
 If the mapping is missing, the import either skips the record or stages it as **Unassigned** so you can attach it later.
 
-## Cron-based imports
+## Scheduled imports
 
-Integrations register their own scheduled events:
+Integrations run on their own background schedule:
 
-- `ah_cron_billing_import` — nightly
-- `ah_cron_time_import` — every 4 hours by default (configurable)
+- **Billing imports** — nightly
+- **Time-tracking imports** — every 4 hours (configurable per workspace)
 
 A failure in one integration does not block the others.
 

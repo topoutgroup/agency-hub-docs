@@ -15,7 +15,7 @@ Until the connection is configured, the **Care Plan** page displays a setup form
 | **Agency Beta URL** | Your Agency Beta team URL, including `https://` |
 | **API Key** | The key the agency generated for this client |
 
-Or one **Hub Key** field if the agency issued a bundled key. Clicking **Connect** runs a status check (`GET /wp-json/agency-client-view/v1/status` on the WordPress side, or `/jsonapi/drupal-client-view/v1/status` on Drupal). On success, the form is replaced with the live Care Plan view.
+Or one **Hub Key** field if the agency issued a bundled key. Clicking **Connect** runs a quick status check against Agency Beta. On success, the form is replaced with the live Care Plan view.
 
 ## Resetting the connection
 
@@ -23,11 +23,11 @@ If the API key has been rotated by the agency or you need to point the client at
 
 ### WordPress
 
-1. Go to `wp-admin/admin.php?page=agency-client-view&action=reset` (admin only).
+1. Go to the Care Plan page in WP Admin, then click **Reset Connection** (visible to administrators).
 2. Confirm the reset.
-3. The plugin clears `acv_plan_data` and the connection settings; the setup form reappears.
+3. The plugin clears the cached plan data and connection settings; the setup form reappears.
 
-This is also exposed as `POST /wp-json/agency-client-view/v1/reset` for super-admins, in case the page is unreachable.
+If the page is unreachable, super-admins can also reset programmatically — see the [REST API reference](/docs/rest-api-reference) for the endpoint.
 
 ### Drupal
 
@@ -45,8 +45,8 @@ This only takes effect after the next sync — the client side reads the flag fr
 
 When **Hide From Plugin List** is enabled:
 
-- **WordPress**: the plugin is filtered out of **Plugins → Installed Plugins** for users without the `manage_network` capability.
-- **Drupal**: the module is hidden from **Extend** for users without `administer modules` (note: Drupal's hide is best-effort; users with full admin can still see it via Drush).
+- **WordPress**: the plugin is hidden from **Plugins → Installed Plugins** for non-super-admin users.
+- **Drupal**: the module is hidden from **Extend** for non-admin users (best-effort; full admins can still see it via the command line).
 
 The plugin still runs; clients just cannot deactivate or uninstall it from the UI.
 
@@ -54,17 +54,16 @@ This is the recommended setup for managed clients to prevent accidental deactiva
 
 ## SSO and provisioning (optional)
 
-The client plugin exposes endpoints for advanced workflows. Paths shown are WordPress; Drupal mirrors these under `/jsonapi/drupal-client-view/v1/...`.
+The client plugin supports a few advanced workflows that the agency can opt into per client:
 
-| Endpoint | Purpose |
+| Feature | What it does |
 |---|---|
-| `POST /wp-json/agency-client-view/v1/sso` | Agency Beta mints a one-time login token; the client side validates and signs the user in. |
-| `POST /wp-json/agency-client-view/v1/provision/admin` | Agency Beta provisions a new admin user on the client site (e.g. for emergency access). |
-| `GET /wp-json/agency-client-view/v1/users` | List users on the client site. |
-| `GET /wp-json/agency-client-view/v1/users/access` | List users with a specific role. |
-| `POST /wp-json/agency-client-view/v1/contacts/sync` | Plugin reports user accounts back to Agency Beta so they appear under the client's **Contacts** tab. |
+| **SSO** | An agency staffer can log into the client site with one click — no shared password required. |
+| **Admin provisioning** | The agency can create a new admin user on the client site for emergency access. |
+| **User listing** | Agency Beta can pull the list of users on the client site, including which role each one has. |
+| **Contact sync** | The plugin reports user accounts back to Agency Beta so they appear under the client's **Contacts** tab. |
 
-All endpoints require the `X-Agency-API-Key` header. SSO and provisioning are off by default; the agency has to opt in per client.
+SSO and provisioning are off by default. If you're building against the underlying endpoints, see the [REST API reference](/docs/rest-api-reference).
 
 ## What the client cannot change
 

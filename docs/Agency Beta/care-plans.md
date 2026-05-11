@@ -14,8 +14,8 @@ Plans are managed under **Agency Beta → Plans**. Each plan stores:
 - **Allotted hours per period**
 - **Billing cycle** — monthly, quarterly, semi-annual, annual
 - **Minimum term** — informational, displayed to the client
-- **Services** (child rows in `ah_plan_services`) — a list of inclusions, e.g. "Weekly Software Updates"
-- **Available addons** (child rows in `ah_plan_addons`) — add-ons the client can choose, e.g. "Website Hosting"
+- **Services** — a list of inclusions on every client using this plan, e.g. "Weekly Software Updates"
+- **Available addons** — extras the client can choose, e.g. "Website Hosting"
 
 ## Creating a plan
 
@@ -36,13 +36,11 @@ Plans are managed under **Agency Beta → Plans**. Each plan stores:
 
 ## Billing periods and how hours roll over
 
-The hub never stores a hours-remaining counter. Instead, it sums the `minutes` column from `ah_time_logs` for the current billing period and divides by 60.
-
-The current billing period is calculated by walking forward from `plan_start_date` in increments of the billing cycle until "today" falls inside one. For example:
+Hours-used is always recalculated live from your time logs — it isn't a counter that can drift out of sync. The current billing period is figured out by walking forward from the plan's start date in cycle-sized steps until "today" lands inside one. For example:
 
 - Plan starts **2026-01-15**, monthly cycle
 - On **2026-04-29** the current period is **2026-04-15 → 2026-05-15**
-- Only time logs whose `log_date` falls in that range count toward used hours
+- Only time entries dated inside that range count toward used hours
 
 This means hours **do not roll over** between periods. They reset every cycle.
 

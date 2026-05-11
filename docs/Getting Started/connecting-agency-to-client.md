@@ -62,16 +62,16 @@ If the client has a plan attached, the sync immediately pushes its services, hou
 
 - On the **Clients** list, the **Last Sync** column shows a recent timestamp and a green status badge.
 - On the client side, **Care Plan** displays plan name, hours, and any synced task log entries.
-- Agency Beta can hit `GET /wp-json/agency-client-view/v1/status` (or the Drupal equivalent) at any time to confirm the client side is reachable.
+- Agency Beta runs a quick status check against the client site at any time to confirm it's reachable — surfaced as a green/red dot next to each client.
 
 ## If the connection fails
 
 | Symptom | Likely cause |
 |---|---|
-| `401 Unauthorized` | API key missing or doesn't match. Regenerate and re-paste. |
-| `404 Not Found` | Client URL wrong, or REST routes blocked by a security plugin / Drupal route restriction. |
-| `cURL error 28` (timeout) | Client site behind a firewall, on a slow host, or blocking outbound from Agency Beta's IPs. |
-| `200 OK` but blank care plan | No plan attached to the client yet. Add a plan and re-sync. |
+| Authentication error | API key missing or doesn't match. Regenerate and re-paste. |
+| Not found | Client URL wrong, or the companion plugin / module isn't active. |
+| Timeout | Client site behind a firewall, on a slow host, or blocking outbound from Agency Beta's IPs. |
+| Connects but blank care plan | No plan attached to the client yet. Add a plan and re-sync. |
 
 See [Troubleshooting](/docs/troubleshooting-faq) for more.
 

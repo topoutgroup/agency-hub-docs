@@ -1,72 +1,66 @@
 ---
 title: Security & Audit Logs
-excerpt: Roles, capabilities, audit log, and security signals.
+excerpt: Roles, permissions, audit log, and security signals.
 ---
 # Security & Audit Logs
 
-Agency Beta ships with a granular role / capability system and an optional **Security Audit** extension that records every meaningful action in an audit log. Both client-side and hub-side events are captured — the client plugin sends its events back to the hub on each sync, so you have one consolidated log across every site you manage.
+Agency Beta has a roles-and-permissions system on every team plus a built-in **Security Logs** view that records every meaningful action. Events from your workspace and from each client site you manage land in the same log, so you have one consolidated history across every site you support.
 
-## Capabilities
+## Roles
 
-The hub registers four custom capabilities. Map them to roles however your team is structured.
+Each team owns the members it invites. We ship with these roles out of the box:
 
-| Capability | Grants access to |
+| Role | Permissions |
 |---|---|
-| `ah_access` | Tickets, internal notes, ticket replies |
-| `ah_manage_clients` | Clients, plans, reports, announcements |
-| `ah_manage_settings` | Settings, integrations, extensions |
-| `manage_options` | Standard WP super-admin caps; required for security logs |
+| **Owner** | Full control over the team — billing, members, all data |
+| **Account Manager** | Manage clients, tickets, time logs, and announcements |
+| **Support Staff** | Manage tickets and time logs |
 
-Default mappings:
-
-- **Administrator** — all four capabilities
-- **Editor / Author** — none by default; assign explicitly
+You can adjust which role each teammate has from **Settings → Team** at any time.
 
 ## Audit log
 
-When the **Security Audit** extension is enabled (under **Agency Beta → Extensions**), every state-changing action writes a row to the audit log. Open **Agency Beta → Security Logs** to view it.
-
-Logged events include:
+Open **Security Logs** in the sidebar to see every action your team has taken. Logged events include:
 
 - Client created / updated / deleted
 - Plan created / updated / deleted
 - API key generated / regenerated
 - Ticket created / replied / status changed
 - Sync run (success or failure)
-- Setting changed (which key, who changed it)
+- Setting changed
 - Integration connected / disconnected
 
-Each row records: timestamp, actor (WP user), event type, target (client / plan / ticket id), and a context blob with old / new values where appropriate.
+Each row records the timestamp, who took the action, what was affected (client, plan, ticket, etc.), and a snapshot of the change.
 
 ## Cross-site audit
 
-Client sites running Agency Client View 2.0+ post their own events back to the hub:
+Client sites running the current Agency Client View (WordPress) or Drupal Client View modules post their own events back to your workspace:
 
 - API key paste / connection setup
 - Ticket submitted from the client side
 - Sync received
 - Plugin activated / deactivated
 
-This happens through the same REST endpoint set, also keyed off `X-Agency-API-Key`. The events appear in the same Security Logs view with a **client_site** source label.
+These appear in the same Security Logs view with a **client_site** source label so you can tell agency-side events apart from client-side ones.
 
 ## Privacy
 
-The audit log stores actor user IDs, not full user records. Pruning the log periodically is a good practice if you handle data subject deletion requests.
+The audit log stores user IDs, not full user records. If you delete a teammate, their events stay in the log linked by ID, with the name shown as "Deleted user." Pruning the log periodically is a good idea if you handle data-subject deletion requests for your clients.
 
-## Live updates and update channel
+## Update channel
 
-Under **Settings → Security**:
+Under **Settings → Security** on the WordPress client plugin you can choose how releases roll out:
 
-- **Update channel** — choose `stable`, `beta`, or `off` to control which release stream the plugin auto-updates from.
-- **Live updates** — when on, non-breaking releases are pulled and installed automatically. When off, you decide release-by-release.
+- **Update channel** — `stable`, `beta`, or `off`
+- **Live updates** — when on, non-breaking releases are pulled and installed automatically; when off, you decide release-by-release
 
-## Hardening notes
+These settings affect the companion plugin on each client site, not Agency Beta itself — the hosted app updates on our schedule.
 
-The security baseline today:
+## How we keep this secure
 
-- All admin form submissions check `current_user_can('manage_options')` (or the relevant `ah_*` capability) plus `check_admin_referer()` for nonces.
-- All AJAX handlers call `check_ajax_referer()`.
-- All DB queries use `$wpdb->prepare()`.
-- All template output is escaped with `esc_html()` / `esc_attr()` / `esc_url()` / `wp_kses_post()`.
-
-Further hardening (encrypted at-rest API keys, full nonce coverage on every form, rate limiting on REST endpoints) is on the roadmap.
+- Every workspace is fully isolated from every other workspace
+- API keys are stored hashed; the raw key is only shown once at creation time
+- All form submissions are CSRF-protected
+- All database queries use parameterized statements
+- All output is escaped to prevent XSS
+- Support engineers can only sign into your workspace with a ticket reference, a written reason, and a permanent audit row visible to you — see the [support access policy](/docs/support-access)

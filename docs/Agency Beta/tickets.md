@@ -4,7 +4,7 @@ excerpt: Receive, reply to, and resolve support tickets submitted from client si
 ---
 # Tickets
 
-Clients open tickets from the **Care Plan** page on their own WordPress admin. Each submission is posted to your hub at `POST /wp-json/agency-hub/v1/ticket` with the client's API key in the `X-Agency-API-Key` header. The hub stores the ticket in `ah_tickets`, attachments in `ah_ticket_attachments`, and replies in `ah_ticket_replies`.
+Clients open tickets from the **Care Plan** page on their own WordPress (or Drupal) admin. Each submission is posted to your Agency Beta workspace using the client's API key. Tickets, replies, and attachments all live in your inbox under **Tickets**.
 
 ## Where to find them
 
@@ -32,21 +32,21 @@ Status changes are reflected back to the client on the next sync.
 3. Type your reply in the editor. Click **Add files** to attach images or PDFs.
 4. Choose a status (the status the ticket should move to after you submit) and click **Send**.
 
-The reply is stored in `ah_ticket_replies` and posted to the client site so it appears in their ticket form's history.
+The reply is posted to the client site so it appears in their ticket history alongside everything else in the thread.
 
 ## Internal notes
 
 Replies have a checkbox: **Internal note**. Internal notes:
 
-- Are visible to anyone with `ah_access` capability on the hub
+- Are visible to anyone with access to your Agency Beta workspace
 - Are **not** synced to the client side
 - Show up with a yellow ribbon in the thread so they're hard to miss
 
-Internal notes are the right place for billing comments, escalation context, or chatter between team members. The note submission permission lives behind `ah_access` (see [Security & Audit Logs](/docs/security-and-audit-logs)).
+Internal notes are the right place for billing comments, escalation context, or chatter between team members. See [Security & Audit Logs](/docs/security-and-audit-logs) for who on your team can read or post them.
 
 ## Attachments
 
-Clients can attach files to the original submission and to any reply. Attachments are uploaded with the REST request and stored in `ah_ticket_attachments`. They show up inline in the thread — image previews for image MIME types, file links for everything else.
+Clients can attach files to the original submission and to any reply. Attachments show up inline in the thread — image previews for images, file links for everything else.
 
 ## Ticket form on the client side
 
@@ -65,11 +65,6 @@ There's also a list of **Open tickets** with a scroll bar so a client with a lon
 - The internal-note checkbox state persists per ticket so you don't accidentally publish notes when toggling between tickets.
 - Bulk-changing status is not supported; close them one by one to keep the audit log accurate.
 
-## REST endpoints (hub side)
+## Developer reference
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/wp-json/agency-hub/v1/ticket` | Client opens a new ticket |
-| POST | `/wp-json/agency-hub/v1/ticket/{id}/reply` | Client posts a reply |
-
-Both require the `X-Agency-API-Key` header.
+If you're building against the inbox programmatically, see the [REST API reference](/docs/rest-api-reference) for the ticket and reply endpoints, including authentication headers.
